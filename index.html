@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Para Yume ❤️ Feliz Dia dos Namorados</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #ff9ecb 0%, #ffb3d4 30%, #ffd6ea 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff8fc1, #ff6ba6, #ffcce5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-heart {
+    font-size: 140px;
+    cursor: pointer;
+    transition: all 0.3s;
+    user-select: none;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.loading-heart:hover {
+    transform: scale(1.2);
+}
+
+.progress-container {
+    width: 280px;
+    height: 25px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 30px;
+    overflow: hidden;
+    margin-top: 30px;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff2d75, #ff6ba6);
+    transition: width 0.3s ease;
+}
+
+.loading-text {
+    margin-top: 20px;
+    font-size: 18px;
+    text-align: center;
+    font-weight: 500;
+}
+
+#percent {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Main Content */
+.main {
+    padding: 20px 20px 40px;
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+.title {
+    text-align: center;
+    padding: 30px 0 20px;
+}
+
+.title h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    text-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 768px) {
+    .title h1 {
+        font-size: 2rem;
+    }
+}
+
+.title p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    margin-top: 10px;
+}
+
+.card {
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    position: relative;
+    z-index: 2;
+}
+
+.counter {
+    text-align: center;
+}
+
+.counter h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 768px) {
+    .counter h2 {
+        font-size: 1.2rem;
+    }
+}
+
+.days {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin: 15px 0;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .days {
+        font-size: 2.5rem;
+    }
+}
+
+#timeTogether {
+    font-size: 1.1rem;
+    opacity: 0.95;
+}
+
+/* Envelope CORRIGIDO - sem espaços vazios */
+.envelope-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.envelope {
+    width: 320px;
+    height: 220px;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Corpo do envelope - ocupa TODO o envelope */
+.envelope-body {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff7ab8, #ff5a9e);
+    border-radius: 0 0 20px 20px;
+    z-index: 1;
+}
+
+/* Aba triangular - posicionada no TOPO do envelope (sem gap) */
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff93c5, #ff7ab8);
+    clip-path: polygon(0 0, 50% 60%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.5s ease;
+    z-index: 3;
+    cursor: pointer;
+    border-radius: 20px 20px 0 0;
+}
+
+/* Carta dentro do envelope */
+.letter {
+    position: absolute;
+    left: 8%;
+    top: 15px;
+    width: 84%;
+    background: white;
+    color: #5a2d3c;
+    padding: 18px;
+    border-radius: 12px;
+    transform: translateY(90px);
+    opacity: 0;
+    transition: all 0.5s ease;
+    font-size: 13px;
+    line-height: 1.6;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Envelope aberto */
+.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.open .letter {
+    transform: translateY(-110px);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+@media (max-width: 768px) {
+    .envelope {
+        width: 280px;
+        height: 190px;
+    }
+    
+    .open .letter {
+        transform: translateY(-95px);
+    }
+    
+    .letter {
+        font-size: 11px;
+        padding: 12px;
+        transform: translateY(75px);
+    }
+    
+    .card {
+        padding: 20px;
+    }
+}
+
+/* Floating Hearts */
+.hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.heart {
+    position: absolute;
+    color: #ff4d94;
+    font-size: 20px;
+    animation: float linear forwards;
+    pointer-events: none;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="loading-screen" id="loading">
+    <div class="loading-heart" id="heartBtn">❤️</div>
+    <div class="progress-container">
+        <div class="progress" id="progress"></div>
+    </div>
+    <div class="loading-text">
+        ✨ Clique no coração para começar ✨
+        <br>
+        <span id="percent">0%</span>
+    </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="main hidden" id="site">
+    <div class="title">
+        <h1>❤️ Para minha Yume ❤️</h1>
+        <p>✨ Um pedacinho do meu coração feito só pra você ✨</p>
+    </div>
+
+    <div class="card counter">
+        <h2>⏳ Estamos juntos há</h2>
+        <div class="days" id="daysTogether">0</div>
+        <div id="timeTogether"></div>
+    </div>
+
+    <div class="card">
+        <h2 style="text-align:center;margin-bottom:20px;">💌 Clique na carta</h2>
+        
+        <div class="envelope-container">
+            <div class="envelope" id="envelope">
+                <div class="envelope-body"></div>
+                <div class="envelope-flap"></div>
+                <div class="letter">
+                    <b>✨ Minha querida Yume ✨</b>
+                    <br><br>
+                    Eu fiz isso especialmente para você, porque queria criar algo único, 
+                    assim como o amor que sinto por você.
+                    <br><br>
+                    Você é uma das melhores coisas que aconteceram na minha vida. Cada conversa, 
+                    cada risada, cada momento ao seu lado é especial.
+                    <br><br>
+                    Mesmo que eu nem sempre consiga demonstrar tudo o que sinto, 
+                    quero que saiba que você é extremamente importante para mim. Cada dia que passa meu amor por você aumenta, e eu quero continuar para sempre na sua vida, te amando e te apoiando.
+                    <br><br>
+                    <b>Feliz Dia dos Namorados, meu amor! ❤️</b>
+                    <br><br>
+                    Com todo meu amor,<br>
+                    Seu namorado Andrey 💕
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Data (mantida como você pediu)
+const startDate = new Date("2026-05-11");
+
+// Loading progress
+let progress = 0;
+const heartBtn = document.getElementById("heartBtn");
+const progressBar = document.getElementById("progress");
+const percentSpan = document.getElementById("percent");
+
+heartBtn.addEventListener("click", () => {
+    if (progress >= 100) return;
+    
+    progress += 10;
+    progressBar.style.width = progress + "%";
+    percentSpan.innerText = progress + "%";
+    
+    if (progress >= 100) {
+        setTimeout(() => {
+            document.getElementById("loading").style.display = "none";
+            document.getElementById("site").classList.remove("hidden");
+        }, 800);
+    }
+});
+
+// Envelope click
+const envelope = document.getElementById("envelope");
+envelope.addEventListener("click", (e) => {
+    e.stopPropagation();
+    envelope.classList.toggle("open");
+});
+
+// Contador de tempo
+function updateCounter() {
+    const now = new Date();
+    const diff = now - startDate;
+    
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    const minutes = Math.floor(diff / (1000 * 60)) % 60;
+    const seconds = Math.floor(diff / 1000) % 60;
+    
+    const daysElement = document.getElementById("daysTogether");
+    const timeElement = document.getElementById("timeTogether");
+    
+    if (diff < 0) {
+        const daysUntil = Math.ceil(Math.abs(diff) / (1000 * 60 * 60 * 24));
+        daysElement.innerHTML = "💕 Em breve 💕";
+        timeElement.innerHTML = `Faltam ${daysUntil} dias para começarmos a contar! ✨`;
+    } else {
+        daysElement.innerHTML = days + " " + (days === 1 ? "dia" : "dias");
+        timeElement.innerHTML = `${hours.toString().padStart(2, '0')}h ${minutes.toString().padStart(2, '0')}m ${seconds.toString().padStart(2, '0')}s`;
+    }
+}
+
+updateCounter();
+setInterval(updateCounter, 1000);
+
+// Criar corações flutuantes
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    const hearts = ['❤️', '💖', '💗', '💓', '💕', '💝'];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    
+    document.getElementById("hearts").appendChild(heart);
+    
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 400);
+
+</script>
+
+</body>
+</html>
